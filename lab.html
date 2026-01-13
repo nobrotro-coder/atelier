@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Laboratory - Molecular Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --obsidian: #0a0a0f;
+            --navy: #0f1419;
+            --gold: #d4af37;
+            --electric: #00d4ff;
+            --silver: #c0c0c0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy) 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+        }
+        
+        .molecular-glow {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--electric), var(--gold));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .molecule-viewer {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .molecule-3d {
+            animation: rotate3d 10s linear infinite;
+        }
+        
+        @keyframes rotate3d {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        
+        .lab-note {
+            font-family: 'Kalam', cursive;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--gold);
+        }
+        
+        .search-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--electric);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .molecular-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .molecular-card:hover {
+            transform: translateY(-8px) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .property-bar {
+            background: linear-gradient(90deg, var(--electric) 0%, var(--gold) 100%);
+            height: 6px;
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+        
+        .extraction-method {
+            border-left: 4px solid var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glassmorphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full molecular-glow flex items-center justify-center">
+                        <span class="text-sm font-bold text-white">M</span>
+                    </div>
+                    <span class="text-xl font-semibold">Molecular Atelier</span>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="index.html" class="nav-link text-white hover:text-gold transition-colors">Atelier</a>
+                    <a href="lab.html" class="nav-link text-white hover:text-gold transition-colors">The Lab</a>
+                    <a href="archives.html" class="nav-link text-white hover:text-gold transition-colors">Archives</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-gold to-electric bg-clip-text text-transparent">
+                        The Laboratory
+                    </h1>
+                    <p class="text-xl text-silver mb-8">
+                        Explore the scientific foundation of luxury perfumery. Our comprehensive molecular database 
+                        contains over 200 fragrance compounds with detailed chemical properties, extraction methods, 
+                        and olfactory characteristics.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="glassmorphism rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-electric">200+</div>
+                            <div class="text-sm text-silver">Molecules</div>
+                        </div>
+                        <div class="glassmorphism rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-gold">15</div>
+                            <div class="text-sm text-silver">Methods</div>
+                        </div>
+                        <div class="glassmorphism rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-electric">50+</div>
+                            <div class="text-sm text-silver">Properties</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="molecule-viewer">
+                    <div class="molecule-3d glassmorphism rounded-xl p-8 h-96 flex items-center justify-center">
+                        <svg width="300" height="300" viewBox="0 0 300 300">
+                            <!-- Complex molecular structure -->
+                            <g stroke="#00d4ff" stroke-width="2" fill="none">
+                                <!-- Central ring -->
+                                <polygon points="150,100 200,130 200,180 150,210 100,180 100,130" />
+                                <!-- Side chains -->
+                                <line x1="150" y1="100" x2="150" y2="50" />
+                                <line x1="150" y1="50" x2="120" y2="30" />
+                                <line x1="150" y1="50" x2="180" y2="30" />
+                                <line x1="200" y1="130" x2="250" y2="130" />
+                                <line x1="200" y1="180" x2="250" y2="180" />
+                                <line x1="150" y1="210" x2="150" y2="260" />
+                            </g>
+                            <!-- Atoms -->
+                            <circle cx="150" cy="100" r="8" fill="#d4af37" />
+                            <circle cx="200" cy="130" r="8" fill="#d4af37" />
+                            <circle cx="200" cy="180" r="8" fill="#d4af37" />
+                            <circle cx="150" cy="210" r="8" fill="#d4af37" />
+                            <circle cx="100" cy="180" r="8" fill="#d4af37" />
+                            <circle cx="100" cy="130" r="8" fill="#d4af37" />
+                            <circle cx="150" cy="50" r="6" fill="#00d4ff" />
+                            <circle cx="120" cy="30" r="6" fill="#00d4ff" />
+                            <circle cx="180" cy="30" r="6" fill="#00d4ff" />
+                            <circle cx="250" cy="130" r="6" fill="#00d4ff" />
+                            <circle cx="250" cy="180" r="6" fill="#00d4ff" />
+                            <circle cx="150" cy="260" r="6" fill="#00d4ff" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="px-6 pb-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glassmorphism rounded-xl p-6">
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <div class="flex-1">
+                        <input 
+                            type="text" 
+                            id="molecule-search" 
+                            placeholder="Search molecules by name, formula, or properties..."
+                            class="w-full px-4 py-3 rounded-lg search-input text-white placeholder-silver"
+                        >
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="category-filter" class="px-4 py-3 rounded-lg search-input text-white">
+                            <option value="">All Categories</option>
+                            <option value="top">Top Notes</option>
+                            <option value="heart">Heart Notes</option>
+                            <option value="base">Base Notes</option>
+                            <option value="synthetic">Synthetic</option>
+                        </select>
+                        <button id="search-btn" class="px-6 py-3 bg-gradient-to-r from-gold to-electric text-black font-medium rounded-lg hover:shadow-lg transition-all">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Molecular Database -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-gold">Molecular Database</h2>
+            
+            <div id="molecule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Molecule cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Extraction Methods -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-gold">Extraction Methods</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glassmorphism rounded-xl p-6 extraction-method">
+                    <h3 class="text-xl font-semibold text-white mb-3">Steam Distillation</h3>
+                    <p class="text-silver mb-4">
+                        The most common method for extracting essential oils from plant material. 
+                        Steam carries volatile compounds away from the plant material, producing 
+                        essential oils with intact aromas.
+                    </p>
+                    <div class="text-sm text-electric">
+                        <p>• Temperature: 100°C</p>
+                        <p>• Yield: 0.5-2%</p>
+                        <p>• Best for: Delicate flowers, herbs</p>
+                    </div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 extraction-method">
+                    <h3 class="text-xl font-semibold text-white mb-3">Solvent Extraction</h3>
+                    <p class="text-silver mb-4">
+                        Uses solvents to dissolve aromatic compounds, resulting in a product 
+                        known as an absolute. This method is particularly effective for flowers 
+                        that don't yield well to steam distillation.
+                    </p>
+                    <div class="text-sm text-electric">
+                        <p>• Solvents: Hexane, ethanol</p>
+                        <p>• Yield: 0.1-1%</p>
+                        <p>• Best for: Jasmine, rose, tuberose</p>
+                    </div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 extraction-method">
+                    <h3 class="text-xl font-semibold text-white mb-3">Expression</h3>
+                    <p class="text-silver mb-4">
+                        Typically used for citrus peels where essential oils are released 
+                        through mechanical pressing. This cold-press method preserves the 
+                        fresh, volatile top notes of citrus oils.
+                    </p>
+                    <div class="text-sm text-electric">
+                        <p>• Temperature: Room temperature</p>
+                        <p>• Yield: 0.1-0.5%</p>
+                        <p>• Best for: Orange, lemon, bergamot</p>
+                    </div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 extraction-method">
+                    <h3 class="text-xl font-semibold text-white mb-3">Enfleurage</h3>
+                    <p class="text-silver mb-4">
+                        An ancient method where flower petals are placed on glass sheets 
+                        coated with odorless fat. The fat absorbs the fragrance over several 
+                        days, creating a pomade that can be washed with alcohol.
+                    </p>
+                    <div class="text-sm text-electric">
+                        <p>• Duration: 24-72 hours</p>
+                        <p>• Yield: 0.01-0.1%</p>
+                        <p>• Best for: Rare flowers, traditional perfumes</p>
+                    </div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 extraction-method">
+                    <h3 class="text-xl font-semibold text-white mb-3">Supercritical CO2</h3>
+                    <p class="text-silver mb-4">
+                        Modern extraction method using carbon dioxide under high pressure. 
+                        This technique produces oils with superior fragrance quality and 
+                        longer shelf life compared to traditional methods.
+                    </p>
+                    <div class="text-sm text-electric">
+                        <p>• Pressure: 73-300 bar</p>
+                        <p>• Yield: 1-5%</p>
+                        <p>• Best for: High-value materials</p>
+                    </div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 extraction-method">
+                    <h3 class="text-xl font-semibold text-white mb-3">Molecular Synthesis</h3>
+                    <p class="text-silver mb-4">
+                        Chemical synthesis creates molecules that mimic natural scents or 
+                        introduce novel olfactory experiences. This method ensures consistency 
+                        and enables creation of molecules not found in nature.
+                    </p>
+                    <div class="text-sm text-electric">
+                        <p>• Purity: 95-99%</p>
+                        <p>• Yield: 60-90%</p>
+                        <p>• Best for: Consistent quality, novel scents</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratory Notes -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-gold">Laboratory Notes</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="lab-note rounded-lg p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">Research Log - Day 1</h3>
+                    <div class="space-y-3 text-silver">
+                        <p>Initial molecular analysis reveals promising combinations for the new fragrance line. 
+                        The patchouli-ambroxan pairing shows exceptional longevity in preliminary tests.</p>
+                        <p>Steam distillation of bergamot yielded 1.2% essential oil with bright, 
+                        citrusy top notes. Quality exceeds previous batches.</p>
+                        <p class="text-electric">Next steps: Analyze molecular stability under varying temperature conditions.</p>
+                    </div>
+                </div>
+                
+                <div class="lab-note rounded-lg p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">Molecular Synthesis</h3>
+                    <div class="space-y-3 text-silver">
+                        <p>Successfully synthesized three novel aroma molecules with enhanced stability. 
+                        The new compounds show promising olfactory profiles with improved longevity.</p>
+                        <p>Molecular weight analysis confirms structural integrity. NMR spectroscopy 
+                        indicates high purity levels (98.5%).</p>
+                        <p class="text-electric">Ready for olfactory evaluation and formulation testing.</p>
+                    </div>
+                </div>
+                
+                <div class="lab-note rounded-lg p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">Quality Control</h3>
+                    <div class="space-y-3 text-silver">
+                        <p>Implemented new quality control protocols for molecular purity testing. 
+                        All compounds must meet 95% purity threshold before formulation.</p>
+                        <p>Gas chromatography analysis reveals consistent molecular weights across 
+                        all batches. No impurities detected above 0.1% threshold.</p>
+                        <p class="text-electric">Protocol approved for full-scale production.</p>
+                    </div>
+                </div>
+                
+                <div class="lab-note rounded-lg p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">Future Research</h3>
+                    <div class="space-y-3 text-silver">
+                        <p>Exploring sustainable extraction methods for rare botanical materials. 
+                        Focus on reducing environmental impact while maintaining quality.</p>
+                        <p>Investigating novel molecular combinations for unique olfactory experiences. 
+                        Target: 15 new molecular structures by Q4.</p>
+                        <p class="text-electric">Collaboration with university research department initiated.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Molecular database
+        const molecules = [
+            {
+                name: 'Patchoulol',
+                formula: 'C15H24O',
+                category: 'base',
+                type: 'Natural',
+                source: 'Pogostemon cablin',
+                description: 'Primary component of patchouli oil with earthy, woody aroma',
+                properties: {
+                    volatility: 25,
+                    longevity: 95,
+                    intensity: 80,
+                    stability: 90
+                }
+            },
+            {
+                name: 'Limonene',
+                formula: 'C10H16',
+                category: 'top',
+                type: 'Natural',
+                source: 'Citrus peels',
+                description: 'Fresh citrus note found in orange and lemon oils',
+                properties: {
+                    volatility: 90,
+                    longevity: 20,
+                    intensity: 70,
+                    stability: 60
+                }
+            },
+            {
+                name: 'Vanillin',
+                formula: 'C8H8O3',
+                category: 'base',
+                type: 'Natural/Synthetic',
+                source: 'Vanilla beans',
+                description: 'Sweet, warm vanilla aroma with excellent fixative properties',
+                properties: {
+                    volatility: 30,
+                    longevity: 85,
+                    intensity: 75,
+                    stability: 95
+                }
+            },
+            {
+                name: 'Coumarin',
+                formula: 'C9H6O2',
+                category: 'heart',
+                type: 'Natural/Synthetic',
+                source: 'Tonka beans',
+                description: 'Sweet, hay-like fragrance with almond nuances',
+                properties: {
+                    volatility: 50,
+                    longevity: 70,
+                    intensity: 65,
+                    stability: 85
+                }
+            },
+            {
+                name: 'Linalool',
+                formula: 'C10H18O',
+                category: 'heart',
+                type: 'Natural',
+                source: 'Lavender, rosewood',
+                description: 'Floral, woody aroma with citrus undertones',
+                properties: {
+                    volatility: 70,
+                    longevity: 40,
+                    intensity: 60,
+                    stability: 75
+                }
+            },
+            {
+                name: 'Ambroxan',
+                formula: 'C16H28O',
+                category: 'base',
+                type: 'Synthetic',
+                source: 'Clary sage synthesis',
+                description: 'Ambergris-like aroma with mineral and woody facets',
+                properties: {
+                    volatility: 20,
+                    longevity: 98,
+                    intensity: 85,
+                    stability: 95
+                }
+            },
+            {
+                name: 'Geraniol',
+                formula: 'C10H18O',
+                category: 'heart',
+                type: 'Natural',
+                source: 'Rose, geranium',
+                description: 'Sweet, floral rose-like aroma',
+                properties: {
+                    volatility: 65,
+                    longevity: 45,
+                    intensity: 70,
+                    stability: 80
+                }
+            },
+            {
+                name: 'Benzaldehyde',
+                formula: 'C7H6O',
+                category: 'top',
+                type: 'Natural/Synthetic',
+                source: 'Bitter almonds',
+                description: 'Sweet, almond-like aroma with cherry nuances',
+                properties: {
+                    volatility: 85,
+                    longevity: 15,
+                    intensity: 80,
+                    stability: 70
+                }
+            },
+            {
+                name: 'Menthol',
+                formula: 'C10H20O',
+                category: 'top',
+                type: 'Natural',
+                source: 'Peppermint',
+                description: 'Cool, fresh minty aroma with cooling sensation',
+                properties: {
+                    volatility: 95,
+                    longevity: 30,
+                    intensity: 90,
+                    stability: 65
+                }
+            },
+            {
+                name: 'Eugenol',
+                formula: 'C10H12O2',
+                category: 'heart',
+                type: 'Natural',
+                source: 'Clove, cinnamon',
+                description: 'Warm, spicy clove-like aroma',
+                properties: {
+                    volatility: 60,
+                    longevity: 55,
+                    intensity: 85,
+                    stability: 75
+                }
+            },
+            {
+                name: 'Iso E Super',
+                formula: 'C16H28O',
+                category: 'base',
+                type: 'Synthetic',
+                source: 'Chemical synthesis',
+                description: 'Smooth, velvety woody aroma with amber facets',
+                properties: {
+                    volatility: 25,
+                    longevity: 90,
+                    intensity: 70,
+                    stability: 95
+                }
+            },
+            {
+                name: 'Galaxolide',
+                formula: 'C18H26O',
+                category: 'base',
+                type: 'Synthetic',
+                source: 'Chemical synthesis',
+                description: 'Clean, musky aroma with excellent fixative properties',
+                properties: {
+                    volatility: 15,
+                    longevity: 95,
+                    intensity: 60,
+                    stability: 98
+                }
+            },
+            {
+                name: 'Hedione',
+                formula: 'C13H22O3',
+                category: 'heart',
+                type: 'Synthetic',
+                source: 'Chemical synthesis',
+                description: 'Jasmine-like floral aroma with fresh citrus undertones',
+                properties: {
+                    volatility: 55,
+                    longevity: 60,
+                    intensity: 65,
+                    stability: 85
+                }
+            },
+            {
+                name: 'Bergamotene',
+                formula: 'C15H24',
+                category: 'top',
+                type: 'Natural',
+                source: 'Bergamot oil',
+                description: 'Fresh, citrusy aroma with floral nuances',
+                properties: {
+                    volatility: 88,
+                    longevity: 25,
+                    intensity: 75,
+                    stability: 70
+                }
+            },
+            {
+                name: 'Vetiverol',
+                formula: 'C15H24O',
+                category: 'base',
+                type: 'Natural',
+                source: 'Vetiver grass',
+                description: 'Earthy, woody aroma with smoky undertones',
+                properties: {
+                    volatility: 30,
+                    longevity: 92,
+                    intensity: 80,
+                    stability: 88
+                }
+            }
+        ];
+
+        // Initialize laboratory
+        class Laboratory {
+            constructor() {
+                this.filteredMolecules = [...molecules];
+                this.init();
+            }
+
+            init() {
+                this.renderMolecules();
+                this.setupSearch();
+                this.setupAnimations();
+            }
+
+            renderMolecules() {
+                const grid = document.getElementById('molecule-grid');
+                grid.innerHTML = '';
+
+                this.filteredMolecules.forEach((molecule, index) => {
+                    const card = this.createMoleculeCard(molecule, index);
+                    grid.appendChild(card);
+                });
+
+                // Animate cards
+                anime({
+                    targets: '.molecular-card',
+                    opacity: [0, 1],
+                    translateY: [30, 0],
+                    delay: anime.stagger(100),
+                    duration: 600,
+                    easing: 'easeOutQuad'
+                });
+            }
+
+            createMoleculeCard(molecule, index) {
+                const card = document.createElement('div');
+                card.className = 'molecular-card glassmorphism rounded-xl p-6';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-white">${molecule.name}</h3>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full ${
+                            molecule.category === 'top' ? 'bg-blue-500/20 text-blue-300' :
+                            molecule.category === 'heart' ? 'bg-purple-500/20 text-purple-300' :
+                            'bg-amber-500/20 text-amber-300'
+                        }">${molecule.category}</span>
+                    </div>
+                    <div class="mb-4">
+                        <div class="text-lg font-mono text-electric mb-2">${molecule.formula}</div>
+                        <div class="text-sm text-silver mb-1">Source: ${molecule.source}</div>
+                        <div class="text-sm text-silver mb-3">Type: ${molecule.type}</div>
+                        <p class="text-sm text-silver">${molecule.description}</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-silver">Volatility</span>
+                                <span class="text-white">${molecule.properties.volatility}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="property-bar rounded-full h-1.5" style="width: ${molecule.properties.volatility}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-silver">Longevity</span>
+                                <span class="text-white">${molecule.properties.longevity}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="property-bar rounded-full h-1.5" style="width: ${molecule.properties.longevity}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-silver">Intensity</span>
+                                <span class="text-white">${molecule.properties.intensity}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-1.5">
+                                <div class="property-bar rounded-full h-1.5" style="width: ${molecule.properties.intensity}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                return card;
+            }
+
+            setupSearch() {
+                const searchInput = document.getElementById('molecule-search');
+                const categoryFilter = document.getElementById('category-filter');
+                const searchBtn = document.getElementById('search-btn');
+
+                const performSearch = () => {
+                    const searchTerm = searchInput.value.toLowerCase();
+                    const category = categoryFilter.value;
+
+                    this.filteredMolecules = molecules.filter(molecule => {
+                        const matchesSearch = !searchTerm || 
+                            molecule.name.toLowerCase().includes(searchTerm) ||
+                            molecule.formula.toLowerCase().includes(searchTerm) ||
+                            molecule.description.toLowerCase().includes(searchTerm) ||
+                            molecule.source.toLowerCase().includes(searchTerm);
+
+                        const matchesCategory = !category || molecule.category === category;
+
+                        return matchesSearch && matchesCategory;
+                    });
+
+                    this.renderMolecules();
+                };
+
+                searchBtn.addEventListener('click', performSearch);
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') performSearch();
+                });
+                categoryFilter.addEventListener('change', performSearch);
+            }
+
+            setupAnimations() {
+                // Animate molecular viewer
+                anime({
+                    targets: '.molecule-3d',
+                    rotateY: 360,
+                    duration: 20000,
+                    loop: true,
+                    easing: 'linear'
+                });
+
+                // Animate extraction methods
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            anime({
+                                targets: entry.target,
+                                opacity: [0, 1],
+                                translateX: [-50, 0],
+                                duration: 600,
+                                easing: 'easeOutQuad'
+                            });
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.extraction-method').forEach(el => {
+                    el.style.opacity = '0';
+                    observer.observe(el);
+                });
+            }
+        }
+
+        // Initialize laboratory when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new Laboratory();
+        });
+    </script>
+</body>
+</html>

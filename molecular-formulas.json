@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Midnight Amber",
+    "code": "Formula 12: Dusk-Power-Mineral",
+    "molecules": [
+      "Ambroxan",
+      "Vetiverol",
+      "Patchoulol",
+      "Coumarin"
+    ],
+    "description": "Deep, sensual amber composition with mineral undertones and powerful projection.",
+    "created": "2026-01-13T16:53:22.090Z",
+    "status": "maturing",
+    "progress": 5
+  },
+  {
+    "name": "Dawn Petals",
+    "code": "Formula 11: Dawn-Subtle-Floral",
+    "molecules": [
+      "Linalool",
+      "Geraniol",
+      "Hedione",
+      "Bergamotene"
+    ],
+    "description": "Delicate floral bouquet with fresh morning dew and subtle elegance.",
+    "created": "2026-01-12T18:53:22.090Z",
+    "status": "maturing",
+    "progress": 15
+  },
+  {
+    "name": "Electric Citrus",
+    "code": "Formula 10: Dawn-Power-Top",
+    "molecules": [
+      "Limonene",
+      "Bergamotene",
+      "Menthol",
+      "Benzaldehyde"
+    ],
+    "description": "High-energy citrus burst with lasting power and magnetic attraction.",
+    "created": "2026-01-10T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Mineral Depth",
+    "code": "Formula 9: Dusk-Power-Mineral",
+    "molecules": [
+      "Vetiverol",
+      "Ambroxan",
+      "Iso E Super",
+      "Galaxolide"
+    ],
+    "description": "Complex mineral composition with earthy sophistication and depth.",
+    "created": "2026-01-06T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Golden Vanilla",
+    "code": "Formula 8: Dawn-Subtle-Base",
+    "molecules": [
+      "Vanillin",
+      "Coumarin",
+      "Linalool",
+      "Geraniol"
+    ],
+    "description": "Warm, comforting vanilla with floral nuances and gentle sophistication.",
+    "created": "2026-01-03T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Ocean Breeze",
+    "code": "Formula 7: Dawn-Subtle-Fresh",
+    "molecules": [
+      "Menthol",
+      "Linalool",
+      "Hedione",
+      "Bergamotene"
+    ],
+    "description": "Crisp, refreshing aquatic notes with clean sophistication.",
+    "created": "2025-12-30T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Spice Market",
+    "code": "Formula 6: Dusk-Power-Spice",
+    "molecules": [
+      "Eugenol",
+      "Coumarin",
+      "Vanillin",
+      "Patchoulol"
+    ],
+    "description": "Rich, warm spices with exotic depth and mysterious allure.",
+    "created": "2025-12-26T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "White Musk",
+    "code": "Formula 5: Dawn-Subtle-Clean",
+    "molecules": [
+      "Galaxolide",
+      "Iso E Super",
+      "Linalool",
+      "Hedione"
+    ],
+    "description": "Clean, sophisticated musk with transparent elegance.",
+    "created": "2025-12-23T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Forest Walk",
+    "code": "Formula 4: Dusk-Power-Wood",
+    "molecules": [
+      "Iso E Super",
+      "Vetiverol",
+      "Patchoulol",
+      "Ambroxan"
+    ],
+    "description": "Deep, woody forest notes with earthy sophistication.",
+    "created": "2025-12-19T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Rose Garden",
+    "code": "Formula 3: Dawn-Subtle-Floral",
+    "molecules": [
+      "Geraniol",
+      "Linalool",
+      "Hedione",
+      "Benzaldehyde"
+    ],
+    "description": "Elegant rose composition with modern molecular enhancement.",
+    "created": "2025-12-16T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Citrus Burst",
+    "code": "Formula 2: Dawn-Power-Citrus",
+    "molecules": [
+      "Limonene",
+      "Bergamotene",
+      "Menthol",
+      "Linalool"
+    ],
+    "description": "Explosive citrus energy with lasting power and vibrancy.",
+    "created": "2025-12-12T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  },
+  {
+    "name": "Original Blend",
+    "code": "Formula 1: Dawn-Subtle-Balance",
+    "molecules": [
+      "Linalool",
+      "Geraniol",
+      "Coumarin",
+      "Vanillin"
+    ],
+    "description": "The inaugural creation that started the molecular journey.",
+    "created": "2025-12-09T18:53:22.090Z",
+    "status": "ready",
+    "progress": 100
+  }
+]

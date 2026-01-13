@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives - Molecular Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --obsidian: #0a0a0f;
+            --navy: #0f1419;
+            --gold: #d4af37;
+            --electric: #00d4ff;
+            --silver: #c0c0c0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy) 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+        }
+        
+        .molecular-glow {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--electric), var(--gold));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .formula-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .formula-card:hover {
+            transform: translateY(-8px) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .maturation-progress {
+            background: linear-gradient(90deg, var(--electric) 0%, var(--gold) 100%);
+            height: 6px;
+            border-radius: 3px;
+            transition: width 2s ease-out;
+        }
+        
+        .molecular-structure {
+            stroke: var(--electric);
+            stroke-width: 2;
+            fill: none;
+            filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.5));
+        }
+        
+        .atom {
+            fill: var(--gold);
+            filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.8));
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(180deg, var(--gold), transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(45deg, var(--gold), var(--electric));
+            border-color: transparent;
+            color: black;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .export-btn {
+            background: linear-gradient(45deg, var(--gold), var(--electric));
+            transition: all 0.3s ease;
+        }
+        
+        .export-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glassmorphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full molecular-glow flex items-center justify-center">
+                        <span class="text-sm font-bold text-white">M</span>
+                    </div>
+                    <span class="text-xl font-semibold">Molecular Atelier</span>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="index.html" class="nav-link text-white hover:text-gold transition-colors">Atelier</a>
+                    <a href="lab.html" class="nav-link text-white hover:text-gold transition-colors">The Lab</a>
+                    <a href="archives.html" class="nav-link text-white hover:text-gold transition-colors">Archives</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-gold to-electric bg-clip-text text-transparent">
+                Fragrance Archives
+            </h1>
+            <p class="text-xl text-silver mb-8 max-w-3xl mx-auto">
+                Your personal collection of molecular creations. Each formula represents a unique olfactory 
+                journey, carefully crafted through scientific precision and artistic intuition.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <div class="glassmorphism rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-electric" id="total-formulas">12</div>
+                    <div class="text-sm text-silver">Formulas</div>
+                </div>
+                <div class="glassmorphism rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-gold" id="maturing-count">3</div>
+                    <div class="text-sm text-silver">Maturing</div>
+                </div>
+                <div class="glassmorphism rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-electric" id="completed-count">9</div>
+                    <div class="text-sm text-silver">Ready</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Search -->
+    <section class="px-6 pb-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glassmorphism rounded-xl p-6">
+                <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                    <div class="flex flex-wrap gap-2">
+                        <button class="filter-btn active px-4 py-2 rounded-lg text-sm font-medium" data-filter="all">
+                            All Formulas
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium" data-filter="maturing">
+                            Maturing
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium" data-filter="ready">
+                            Ready
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium" data-filter="recent">
+                            Recent
+                        </button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="formula-search" 
+                            placeholder="Search formulas..."
+                            class="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-silver focus:border-gold focus:outline-none"
+                        >
+                        <button id="export-all" class="export-btn px-6 py-2 rounded-lg text-black font-medium">
+                            Export All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formula Grid -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <div id="formula-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Formula cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Creation Timeline -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-gold">Creation Timeline</h2>
+            
+            <div class="glassmorphism rounded-xl p-8">
+                <div class="space-y-6">
+                    <div class="timeline-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-white">Formula 12: Midnight Amber</h3>
+                            <span class="text-sm text-silver">2 hours ago</span>
+                        </div>
+                        <p class="text-sm text-silver mb-2">Created using dusk-power-mineral profile with enhanced ambroxan concentration</p>
+                        <div class="flex items-center space-x-4 text-xs text-electric">
+                            <span>Status: Maturing</span>
+                            <span>Progress: 5%</span>
+                            <span>ETA: 28 days</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-white">Formula 11: Dawn Petals</h3>
+                            <span class="text-sm text-silver">1 day ago</span>
+                        </div>
+                        <p class="text-sm text-silver mb-2">Floral composition with linalool and geraniol base, subtle intensity</p>
+                        <div class="flex items-center space-x-4 text-xs text-electric">
+                            <span>Status: Maturing</span>
+                            <span>Progress: 15%</span>
+                            <span>ETA: 25 days</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-white">Formula 10: Electric Citrus</h3>
+                            <span class="text-sm text-silver">3 days ago</span>
+                        </div>
+                        <p class="text-sm text-silver mb-2">High-volatility top note composition with limonene and bergamotene</p>
+                        <div class="flex items-center space-x-4 text-xs text-green-400">
+                            <span>Status: Ready</span>
+                            <span>Maturation: Complete</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-white">Formula 9: Mineral Depth</h3>
+                            <span class="text-sm text-silver">1 week ago</span>
+                        </div>
+                        <p class="text-sm text-silver mb-2">Complex mineral composition with vetiverol and synthetic musks</p>
+                        <div class="flex items-center space-x-4 text-xs text-green-400">
+                            <span>Status: Ready</span>
+                            <span>Maturation: Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-gold">Creation Statistics</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glassmorphism rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-electric mb-2">47</div>
+                    <div class="text-sm text-silver mb-1">Total Days</div>
+                    <div class="text-xs text-silver">Of maturation time</div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-gold mb-2">8</div>
+                    <div class="text-sm text-silver mb-1">Formulas Ready</div>
+                    <div class="text-xs text-silver">Successfully completed</div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-electric mb-2">156</div>
+                    <div class="text-sm text-silver mb-1">Molecules Used</div>
+                    <div class="text-xs text-silver">Across all formulas</div>
+                </div>
+                
+                <div class="glassmorphism rounded-xl p-6 text-center">
+                    <div class="text-3xl font-bold text-gold mb-2">92%</div>
+                    <div class="text-sm text-silver mb-1">Success Rate</div>
+                    <div class="text-xs text-silver">Maturation success</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample formula data
+        const formulas = [
+            {
+                id: 12,
+                name: 'Midnight Amber',
+                code: 'Formula 12: Dusk-Power-Mineral',
+                status: 'maturing',
+                progress: 5,
+                created: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+                molecules: ['Ambroxan', 'Vetiverol', 'Patchoulol', 'Coumarin'],
+                description: 'Deep, sensual amber composition with mineral undertones and powerful projection.',
+                notes: 'Enhanced ambroxan concentration for maximum longevity.',
+                color: '#8B4513'
+            },
+            {
+                id: 11,
+                name: 'Dawn Petals',
+                code: 'Formula 11: Dawn-Subtle-Floral',
+                status: 'maturing',
+                progress: 15,
+                created: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+                molecules: ['Linalool', 'Geraniol', 'Hedione', 'Bergamotene'],
+                description: 'Delicate floral bouquet with fresh morning dew and subtle elegance.',
+                notes: 'Perfect for professional settings and intimate occasions.',
+                color: '#FFB6C1'
+            },
+            {
+                id: 10,
+                name: 'Electric Citrus',
+                code: 'Formula 10: Dawn-Power-Top',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+                molecules: ['Limonene', 'Bergamotene', 'Menthol', 'Benzaldehyde'],
+                description: 'High-energy citrus burst with lasting power and magnetic attraction.',
+                notes: 'Optimized for maximum volatility and immediate impact.',
+                color: '#FFD700'
+            },
+            {
+                id: 9,
+                name: 'Mineral Depth',
+                code: 'Formula 9: Dusk-Power-Mineral',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 1 week ago
+                molecules: ['Vetiverol', 'Ambroxan', 'Iso E Super', 'Galaxolide'],
+                description: 'Complex mineral composition with earthy sophistication and depth.',
+                notes: 'Matured to perfection with enhanced mineral facets.',
+                color: '#708090'
+            },
+            {
+                id: 8,
+                name: 'Golden Vanilla',
+                code: 'Formula 8: Dawn-Subtle-Base',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000), // 10 days ago
+                molecules: ['Vanillin', 'Coumarin', 'Linalool', 'Geraniol'],
+                description: 'Warm, comforting vanilla with floral nuances and gentle sophistication.',
+                notes: 'Classic elegance with modern molecular precision.',
+                color: '#F5DEB3'
+            },
+            {
+                id: 7,
+                name: 'Ocean Breeze',
+                code: 'Formula 7: Dawn-Subtle-Fresh',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000), // 2 weeks ago
+                molecules: ['Menthol', 'Linalool', 'Hedione', 'Bergamotene'],
+                description: 'Crisp, refreshing aquatic notes with clean sophistication.',
+                notes: 'Inspired by coastal mornings and ocean mist.',
+                color: '#87CEEB'
+            },
+            {
+                id: 6,
+                name: 'Spice Market',
+                code: 'Formula 6: Dusk-Power-Spice',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000), // 18 days ago
+                molecules: ['Eugenol', 'Coumarin', 'Vanillin', 'Patchoulol'],
+                description: 'Rich, warm spices with exotic depth and mysterious allure.',
+                notes: 'Complex spice blend with oriental influences.',
+                color: '#CD853F'
+            },
+            {
+                id: 5,
+                name: 'White Musk',
+                code: 'Formula 5: Dawn-Subtle-Clean',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000), // 3 weeks ago
+                molecules: ['Galaxolide', 'Iso E Super', 'Linalool', 'Hedione'],
+                description: 'Clean, sophisticated musk with transparent elegance.',
+                notes: 'Modern interpretation of classic white musk.',
+                color: '#F8F8FF'
+            },
+            {
+                id: 4,
+                name: 'Forest Walk',
+                code: 'Formula 4: Dusk-Power-Wood',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000), // 25 days ago
+                molecules: ['Iso E Super', 'Vetiverol', 'Patchoulol', 'Ambroxan'],
+                description: 'Deep, woody forest notes with earthy sophistication.',
+                notes: 'Captures the essence of ancient forests and moss-covered trees.',
+                color: '#228B22'
+            },
+            {
+                id: 3,
+                name: 'Rose Garden',
+                code: 'Formula 3: Dawn-Subtle-Floral',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000), // 4 weeks ago
+                molecules: ['Geraniol', 'Linalool', 'Hedione', 'Benzaldehyde'],
+                description: 'Elegant rose composition with modern molecular enhancement.',
+                notes: 'Timeless rose reinvented through molecular precision.',
+                color: '#FF69B4'
+            },
+            {
+                id: 2,
+                name: 'Citrus Burst',
+                code: 'Formula 2: Dawn-Power-Citrus',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 32 * 24 * 60 * 60 * 1000), // 32 days ago
+                molecules: ['Limonene', 'Bergamotene', 'Menthol', 'Linalool'],
+                description: 'Explosive citrus energy with lasting power and vibrancy.',
+                notes: 'Maximum citrus impact with molecular stability.',
+                color: '#FFA500'
+            },
+            {
+                id: 1,
+                name: 'Original Blend',
+                code: 'Formula 1: Dawn-Subtle-Balance',
+                status: 'ready',
+                progress: 100,
+                created: new Date(Date.now() - 35 * 24 * 60 * 60 * 1000), // 35 days ago
+                molecules: ['Linalool', 'Geraniol', 'Coumarin', 'Vanillin'],
+                description: 'The inaugural creation that started the molecular journey.',
+                notes: 'First experiment in molecular perfumery, still a favorite.',
+                color: '#DDA0DD'
+            }
+        ];
+
+        // Archives management
+        class Archives {
+            constructor() {
+                this.filteredFormulas = [...formulas];
+                this.currentFilter = 'all';
+                this.init();
+            }
+
+            init() {
+                this.renderFormulas();
+                this.setupFilters();
+                this.setupSearch();
+                this.updateStats();
+                this.setupAnimations();
+            }
+
+            renderFormulas() {
+                const grid = document.getElementById('formula-grid');
+                grid.innerHTML = '';
+
+                this.filteredFormulas.forEach((formula, index) => {
+                    const card = this.createFormulaCard(formula, index);
+                    grid.appendChild(card);
+                });
+
+                // Animate cards
+                anime({
+                    targets: '.formula-card',
+                    opacity: [0, 1],
+                    translateY: [30, 0],
+                    delay: anime.stagger(100),
+                    duration: 600,
+                    easing: 'easeOutQuad'
+                });
+            }
+
+            createFormulaCard(formula, index) {
+                const card = document.createElement('div');
+                card.className = 'formula-card glassmorphism rounded-xl p-6';
+                
+                const timeAgo = this.getTimeAgo(formula.created);
+                const statusColor = formula.status === 'maturing' ? 'text-electric' : 'text-green-400';
+                const statusBg = formula.status === 'maturing' ? 'bg-blue-500/20' : 'bg-green-500/20';
+                
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-white">${formula.name}</h3>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full ${statusBg} ${statusColor}">
+                            ${formula.status === 'maturing' ? 'Maturing' : 'Ready'}
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="text-sm font-mono text-electric mb-2">${formula.code}</div>
+                        <p class="text-sm text-silver mb-3">${formula.description}</p>
+                        <div class="text-xs text-silver italic">"${formula.notes}"</div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-silver">Maturation Progress</span>
+                            <span class="text-white">${formula.progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="maturation-progress rounded-full h-2" style="width: ${formula.progress}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="text-sm text-silver mb-2">Molecular Composition:</div>
+                        <div class="flex flex-wrap gap-1">
+                            ${formula.molecules.map(molecule => 
+                                `<span class="px-2 py-1 text-xs bg-white/10 rounded text-silver">${molecule}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-xs text-silver">
+                        <span>Created: ${timeAgo}</span>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 bg-electric/20 text-electric rounded hover:bg-electric/30 transition-colors">
+                                View
+                            </button>
+                            <button class="px-3 py-1 bg-gold/20 text-gold rounded hover:bg-gold/30 transition-colors">
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                return card;
+            }
+
+            setupFilters() {
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        // Update active state
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        
+                        // Apply filter
+                        this.currentFilter = e.target.dataset.filter;
+                        this.applyFilter();
+                    });
+                });
+            }
+
+            setupSearch() {
+                const searchInput = document.getElementById('formula-search');
+                
+                searchInput.addEventListener('input', (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+                    
+                    this.filteredFormulas = formulas.filter(formula => {
+                        const matchesSearch = !searchTerm || 
+                            formula.name.toLowerCase().includes(searchTerm) ||
+                            formula.code.toLowerCase().includes(searchTerm) ||
+                            formula.description.toLowerCase().includes(searchTerm) ||
+                            formula.molecules.some(m => m.toLowerCase().includes(searchTerm));
+
+                        return matchesSearch;
+                    });
+
+                    this.renderFormulas();
+                });
+            }
+
+            applyFilter() {
+                const now = new Date();
+                
+                this.filteredFormulas = formulas.filter(formula => {
+                    switch (this.currentFilter) {
+                        case 'maturing':
+                            return formula.status === 'maturing';
+                        case 'ready':
+                            return formula.status === 'ready';
+                        case 'recent':
+                            const daysDiff = (now - formula.created) / (1000 * 60 * 60 * 24);
+                            return daysDiff <= 7;
+                        default:
+                            return true;
+                    }
+                });
+
+                this.renderFormulas();
+            }
+
+            updateStats() {
+                const totalFormulas = formulas.length;
+                const maturingCount = formulas.filter(f => f.status === 'maturing').length;
+                const completedCount = formulas.filter(f => f.status === 'ready').length;
+
+                document.getElementById('total-formulas').textContent = totalFormulas;
+                document.getElementById('maturing-count').textContent = maturingCount;
+                document.getElementById('completed-count').textContent = completedCount;
+            }
+
+            getTimeAgo(date) {
+                const now = new Date();
+                const diffInSeconds = Math.floor((now - date) / 1000);
+                
+                if (diffInSeconds < 60) return 'Just now';
+                if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+                if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+                if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 86400)} days ago`;
+                return `${Math.floor(diffInSeconds / 2592000)} months ago`;
+            }
+
+            setupAnimations() {
+                // Animate timeline items
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            anime({
+                                targets: entry.target,
+                                opacity: [0, 1],
+                                translateX: [-30, 0],
+                                duration: 600,
+                                easing: 'easeOutQuad'
+                            });
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.timeline-item').forEach(el => {
+                    el.style.opacity = '0';
+                    observer.observe(el);
+                });
+
+                // Export button functionality
+                document.getElementById('export-all').addEventListener('click', () => {
+                    this.exportFormulas();
+                });
+            }
+
+            exportFormulas() {
+                const data = formulas.map(formula => ({
+                    name: formula.name,
+                    code: formula.code,
+                    molecules: formula.molecules,
+                    description: formula.description,
+                    created: formula.created.toISOString(),
+                    status: formula.status,
+                    progress: formula.progress
+                }));
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'molecular-formulas.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                // Show success notification
+                this.showNotification('Formulas exported successfully!', 'success');
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-24 right-6 glassmorphism rounded-lg p-4 z-50 ${type === 'success' ? 'molecular-glow' : 'gold-glow'}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                anime({
+                    targets: notification,
+                    translateX: [300, 0],
+                    opacity: [0, 1],
+                    duration: 500,
+                    easing: 'easeOutQuad',
+                    complete: () => {
+                        setTimeout(() => {
+                            anime({
+                                targets: notification,
+                                translateX: [0, 300],
+                                opacity: [1, 0],
+                                duration: 500,
+                                easing: 'easeInQuad',
+                                complete: () => notification.remove()
+                            });
+                        }, 3000);
+                    }
+                });
+            }
+        }
+
+        // Initialize archives when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new Archives();
+        });
+    </script>
+</body>
+</html>

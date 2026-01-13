@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecular Atelier - Luxury Perfumery Laboratory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --obsidian: #0a0a0f;
+            --navy: #0f1419;
+            --gold: #d4af37;
+            --electric: #00d4ff;
+            --silver: #c0c0c0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy) 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+        }
+        
+        .molecular-glow {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .flask-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .liquid-animation {
+            background: linear-gradient(45deg, 
+                rgba(212, 175, 55, 0.3) 0%, 
+                rgba(0, 212, 255, 0.3) 50%, 
+                rgba(212, 175, 55, 0.3) 100%);
+            animation: liquidFlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes liquidFlow {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.02); }
+        }
+        
+        .molecular-bond {
+            stroke: var(--electric);
+            stroke-width: 2;
+            fill: none;
+            animation: bondGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes bondGlow {
+            0% { stroke: var(--electric); filter: drop-shadow(0 0 2px var(--electric)); }
+            100% { stroke: var(--gold); filter: drop-shadow(0 0 4px var(--gold)); }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--gold);
+            white-space: nowrap;
+            animation: typing 2s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--gold); }
+        }
+        
+        .quiz-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .quiz-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .progress-molecular {
+            background: linear-gradient(90deg, var(--electric) 0%, var(--gold) 100%);
+            height: 4px;
+            border-radius: 2px;
+            animation: progressGrow 2s ease-out;
+        }
+        
+        @keyframes progressGrow {
+            from { width: 0%; }
+            to { width: var(--progress); }
+        }
+        
+        .ingredient-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .ingredient-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .ingredient-card.selected {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .drop-animation {
+            animation: dropFall 1.5s ease-in-out;
+        }
+        
+        @keyframes dropFall {
+            0% { transform: translateY(-100px) scale(0); opacity: 0; }
+            50% { transform: translateY(-50px) scale(1); opacity: 1; }
+            100% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+        }
+        
+        .bubble {
+            animation: bubbleRise 3s ease-in-out infinite;
+        }
+        
+        @keyframes bubbleRise {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { transform: translateY(-30px) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-60px) scale(0); opacity: 0; }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--electric), var(--gold));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .thermo-chart {
+            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glassmorphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full molecular-glow flex items-center justify-center">
+                        <span class="text-sm font-bold text-white">M</span>
+                    </div>
+                    <span class="text-xl font-semibold">Molecular Atelier</span>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="index.html" class="nav-link text-white hover:text-gold transition-colors">Atelier</a>
+                    <a href="lab.html" class="nav-link text-white hover:text-gold transition-colors">The Lab</a>
+                    <a href="archives.html" class="nav-link text-white hover:text-gold transition-colors">Archives</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-gold to-electric bg-clip-text text-transparent">
+                Molecular Perfumery Laboratory
+            </h1>
+            <p class="text-xl text-silver mb-8 max-w-3xl mx-auto">
+                Craft bespoke fragrances through the intersection of art and molecular science. 
+                Discover your unique olfactory signature in our state-of-the-art laboratory.
+            </p>
+            <div class="typewriter text-lg font-mono text-electric inline-block">
+                C15H24 + C10H16 + C8H8O3 = Your Signature Scent
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <section class="px-6 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <!-- W.I.P Status Bar -->
+            <div class="glassmorphism rounded-lg p-4 mb-8">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-silver">Formula in Progress</span>
+                    <span class="text-sm font-mono text-electric">Maturation: <span id="maturation-timer">0</span>/30 days</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2">
+                    <div class="progress-molecular rounded-full h-2" style="--progress: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Three-Panel Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 h-screen max-h-[800px]">
+                
+                <!-- Left Panel: Molecular Selector -->
+                <div class="lg:col-span-4 glassmorphism rounded-xl p-6 molecular-glow">
+                    <h2 class="text-2xl font-semibold mb-6 text-gold">Molecular Structures</h2>
+                    
+                    <!-- Thermodynamic Chart -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium mb-3 text-white">Thermodynamic Properties</h3>
+                        <div id="thermo-chart" class="h-48 thermo-chart"></div>
+                    </div>
+                    
+                    <!-- Ingredient Selector -->
+                    <div class="space-y-4 max-h-96 overflow-y-auto">
+                        <div class="ingredient-card glassmorphism rounded-lg p-4" data-ingredient="patchouli" data-formula="C15H24">
+                            <div class="flex items-center space-x-3">
+                                <img src="resources/ingredient-patchouli.jpg" alt="Patchouli" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-medium text-white">Patchouli</h4>
+                                    <p class="text-sm text-silver font-mono">C15H24</p>
+                                    <p class="text-xs text-silver">Earthy • Woody • Base</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card glassmorphism rounded-lg p-4" data-ingredient="limonene" data-formula="C10H16">
+                            <div class="flex items-center space-x-3">
+                                <img src="resources/ingredient-limonene.jpg" alt="Limonene" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-medium text-white">Limonene</h4>
+                                    <p class="text-sm text-silver font-mono">C10H16</p>
+                                    <p class="text-xs text-silver">Citrus • Fresh • Top</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card glassmorphism rounded-lg p-4" data-ingredient="vanillin" data-formula="C8H8O3">
+                            <div class="flex items-center space-x-3">
+                                <img src="resources/ingredient-vanillin.jpg" alt="Vanillin" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-medium text-white">Vanillin</h4>
+                                    <p class="text-sm text-silver font-mono">C8H8O3</p>
+                                    <p class="text-xs text-silver">Sweet • Warm • Base</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card glassmorphism rounded-lg p-4" data-ingredient="coumarin" data-formula="C9H6O2">
+                            <div class="flex items-center space-x-3">
+                                <img src="resources/ingredient-coumarin.jpg" alt="Coumarin" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-medium text-white">Coumarin</h4>
+                                    <p class="text-sm text-silver font-mono">C9H6O2</p>
+                                    <p class="text-xs text-silver">Sweet • Hay • Heart</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card glassmorphism rounded-lg p-4" data-ingredient="linalool" data-formula="C10H18O">
+                            <div class="flex items-center space-x-3">
+                                <img src="resources/ingredient-linalool.jpg" alt="Linalool" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-medium text-white">Linalool</h4>
+                                    <p class="text-sm text-silver font-mono">C10H18O</p>
+                                    <p class="text-xs text-silver">Floral • Lavender • Heart</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card glassmorphism rounded-lg p-4" data-ingredient="ambroxan" data-formula="C16H28O">
+                            <div class="flex items-center space-x-3">
+                                <img src="resources/ingredient-ambroxan.jpg" alt="Ambroxan" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h4 class="font-medium text-white">Ambroxan</h4>
+                                    <p class="text-sm text-silver font-mono">C16H28O</p>
+                                    <p class="text-xs text-silver">Amber • Mineral • Base</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel: 3D Flask -->
+                <div class="lg:col-span-4 glassmorphism rounded-xl p-6 flask-3d">
+                    <h2 class="text-2xl font-semibold mb-6 text-gold text-center">The Flask</h2>
+                    
+                    <div class="relative h-96 flex items-center justify-center">
+                        <!-- Flask Container -->
+                        <div class="relative w-64 h-80">
+                            <!-- Flask Image -->
+                            <img src="resources/flask-3d.jpg" alt="Laboratory Flask" class="w-full h-full object-contain">
+                            
+                            <!-- Liquid Animation Container -->
+                            <div id="liquid-container" class="absolute inset-0 overflow-hidden rounded-b-full">
+                                <div id="liquid" class="absolute bottom-0 left-0 right-0 liquid-animation" style="height: 0%; transition: height 2s ease-in-out;">
+                                    <div class="w-full h-full bg-gradient-to-t from-amber-600/40 via-blue-500/30 to-transparent"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Bubble Effects -->
+                            <div id="bubbles-container" class="absolute inset-0 pointer-events-none">
+                                <!-- Bubbles will be dynamically added here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Drop Animation Area -->
+                        <div id="drop-area" class="absolute top-0 left-0 right-0 h-20 pointer-events-none">
+                            <!-- Drops will be animated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Current Formula Display -->
+                    <div class="mt-6 text-center">
+                        <h3 class="text-lg font-medium text-white mb-2">Current Formula</h3>
+                        <div id="formula-display" class="font-mono text-electric text-sm bg-black/30 rounded-lg p-3">
+                            Select ingredients to begin formulation
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Discovery Quiz -->
+                <div class="lg:col-span-4 glassmorphism rounded-xl p-6 gold-glow">
+                    <h2 class="text-2xl font-semibold mb-6 text-gold">Fragrance Discovery</h2>
+                    
+                    <!-- Quiz Progress -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm text-silver mb-2">
+                            <span>Question <span id="current-question">1</span> of 3</span>
+                            <span id="quiz-progress">33%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div id="progress-bar" class="bg-gradient-to-r from-gold to-electric h-2 rounded-full transition-all duration-500" style="width: 33%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quiz Questions -->
+                    <div id="quiz-container">
+                        <!-- Question 1: Vibe -->
+                        <div class="quiz-question active" data-question="1">
+                            <h3 class="text-xl font-medium text-white mb-4">When do you bloom?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-card glassmorphism rounded-lg p-4 cursor-pointer" data-answer="dawn">
+                                    <h4 class="font-medium text-white">Dawn</h4>
+                                    <p class="text-sm text-silver">Fresh, citrus, awakening notes</p>
+                                </div>
+                                <div class="quiz-card glassmorphism rounded-lg p-4 cursor-pointer" data-answer="dusk">
+                                    <h4 class="font-medium text-white">Dusk</h4>
+                                    <p class="text-sm text-silver">Warm, sensual, mysterious notes</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 2: Intensity -->
+                        <div class="quiz-question hidden" data-question="2">
+                            <h3 class="text-xl font-medium text-white mb-4">How do you want to be remembered?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-card glassmorphism rounded-lg p-4 cursor-pointer" data-answer="subtle">
+                                    <h4 class="font-medium text-white">Subtle</h4>
+                                    <p class="text-sm text-silver">Intimate, close, personal</p>
+                                </div>
+                                <div class="quiz-card glassmorphism rounded-lg p-4 cursor-pointer" data-answer="power">
+                                    <h4 class="font-medium text-white">Power</h4>
+                                    <p class="text-sm text-silver">Bold, lasting, commanding</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 3: Element -->
+                        <div class="quiz-question hidden" data-question="3">
+                            <h3 class="text-xl font-medium text-white mb-4">What element calls to you?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-card glassmorphism rounded-lg p-4 cursor-pointer" data-answer="floral">
+                                    <h4 class="font-medium text-white">Floral</h4>
+                                    <p class="text-sm text-silver">Rose, jasmine, iris</p>
+                                </div>
+                                <div class="quiz-card glassmorphism rounded-lg p-4 cursor-pointer" data-answer="mineral">
+                                    <h4 class="font-medium text-white">Mineral</h4>
+                                    <p class="text-sm text-silver">Amber, musk, vetiver</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Results -->
+                        <div id="quiz-results" class="hidden">
+                            <h3 class="text-xl font-medium text-white mb-4">Your Formula</h3>
+                            <div class="glassmorphism rounded-lg p-4 mb-4">
+                                <div id="formula-result" class="font-mono text-electric text-lg mb-2"></div>
+                                <div id="formula-description" class="text-sm text-silver"></div>
+                            </div>
+                            <button id="apply-formula" class="w-full bg-gradient-to-r from-gold to-electric text-black font-medium py-3 rounded-lg hover:shadow-lg transition-all">
+                                Apply to Flask
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratory Notes -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="glassmorphism rounded-xl p-8">
+                <h2 class="text-3xl font-bold mb-6 text-gold">Laboratory Notes</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-white">Current Experiment</h3>
+                        <div class="text-sm text-silver space-y-2">
+                            <p>Subject: Molecular fragrance synthesis</p>
+                            <p>Date: <span id="current-date"></span></p>
+                            <p>Status: <span class="text-electric">Work in Progress</span></p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-white">Observations</h3>
+                        <div class="text-sm text-silver space-y-2">
+                            <p>• Molecular bonds forming</p>
+                            <p>• Volatility within parameters</p>
+                            <p>• Aromatic compounds stable</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-white">Next Steps</h3>
+                        <div class="text-sm text-silver space-y-2">
+                            <p>• Complete discovery quiz</p>
+                            <p>• Monitor maturation progress</p>
+                            <p>• Document final formula</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
